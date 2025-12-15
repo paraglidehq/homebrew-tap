@@ -1,33 +1,35 @@
 class Paraglide < Formula
   desc "Paraglide CLI"
   homepage "https://paraglide.dev"
-  version "0.0.1"
+  version "0.0.2"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/paraglidehq/releases/releases/download/cli%2Fv0.0.1/paraglide_darwin_arm64.tar.gz"
-      sha256 "2e5ae5829b8fc7dd0c65629d0772f5e73adba8bdb0abf5320010a805c735c74e"
+      url "https://github.com/paraglidehq/releases/releases/download/cli%2Fv0.0.2/paraglide_darwin_arm64.tar.gz"
+      sha256 "b884ed3ba5e2e666ca99f14994ee2186baad6e7bce78314ae5c881ce395859f5"
     else
-      url "https://github.com/paraglidehq/releases/releases/download/cli%2Fv0.0.1/paraglide_darwin_amd64.tar.gz"
-      sha256 "7383720fc2480735b85268868fca5e48beee9f60db8352f92dc747e2e306e361"
+      url "https://github.com/paraglidehq/releases/releases/download/cli%2Fv0.0.2/paraglide_darwin_amd64.tar.gz"
+      sha256 "e5ae6c3a287ae3d80958222e10dbe22315697935c3b63dc80abfb67ac3956243"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/paraglidehq/releases/releases/download/cli%2Fv0.0.1/paraglide_linux_arm64.tar.gz"
-      sha256 "e9c8ebae84d014814c136d014b345aafc20f7b752c6c34523580882c254549bb"
+      url "https://github.com/paraglidehq/releases/releases/download/cli%2Fv0.0.2/paraglide_linux_arm64.tar.gz"
+      sha256 "91b045eb4f2e62d2b307640a9872bf62b633772b28df66fbafe429c2f0aaee66"
     else
-      url "https://github.com/paraglidehq/releases/releases/download/cli%2Fv0.0.1/paraglide_linux_amd64.tar.gz"
-      sha256 "52bb4ec7f58a55cd704004ecc05eefacd4362589659684d2a7aed669d979c37d"
+      url "https://github.com/paraglidehq/releases/releases/download/cli%2Fv0.0.2/paraglide_linux_amd64.tar.gz"
+      sha256 "cdcf0f1304db260b7b5b19de5fc2dd9ffea46bc87852462279777f0f0a5307db"
     end
   end
 
   def install
     bin.install "paraglide"
+    bin.install_symlink "paraglide" => "glide"
   end
 
   test do
     system "#{bin}/paraglide", "version"
+    system "#{bin}/glide", "version"
   end
 end
